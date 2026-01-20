@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Quest - FBLA Game Design</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Accessibility Controls (Always Visible) -->
+    <div id="accessibility-controls">
+        <button id="toggle-high-contrast" aria-label="Toggle high contrast mode" title="High Contrast">
+            <span>◐</span>
+        </button>
+        <button id="toggle-reduced-motion" aria-label="Toggle reduced motion" title="Reduced Motion">
+            <span>⏸</span>
+        </button>
+        <button id="toggle-audio" aria-label="Toggle audio" title="Mute/Unmute">
+            <span id="audio-icon">🔊</span>
+        </button>
+    </div>
+
+    <!-- Main Menu Screen -->
+    <div id="screen-main-menu" class="screen active">
+        <div class="screen-content">
+            <div class="title-logo">
+                <h1>CAREER QUEST</h1>
+                <p class="subtitle">Explore Careers Through Interactive Challenges</p>
+            </div>
+            
+            <div class="menu-instructions">
+                <h2>How to Play</h2>
+                <ul>
+                    <li>Choose a career to explore</li>
+                    <li>Complete skill-based challenges</li>
+                    <li>Learn about different professions</li>
+                    <li>See your results and skills earned</li>
+                </ul>
+            </div>
+            
+            <button class="btn-primary btn-large" id="btn-start-game">START GAME</button>
+            
+            <div class="credits">
+                <p>FBLA Game Design &amp; Simulation Programming 2025-2026</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Hub Screen -->
+    <div id="screen-career-hub" class="screen">
+        <div class="screen-content">
+            <div class="hub-header">
+                <h1>Career Selection</h1>
+                <p>Choose a career to explore</p>
+                <button class="btn-secondary" id="btn-hub-back">← Back to Menu</button>
+            </div>
+
+            <div class="difficulty-selector">
+                <label>Difficulty:</label>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn active" data-difficulty="easy">Easy</button>
+                    <button class="difficulty-btn" data-difficulty="normal">Normal</button>
+                    <button class="difficulty-btn" data-difficulty="hard">Hard</button>
+                </div>
+            </div>
+            
+            <div class="career-grid">
+                <!-- Anesthesiologist Card -->
+                <div class="career-card" data-career="anesthesiologist">
+                    <div class="career-icon anesthesiologist-icon"></div>
+                    <h3>Anesthesiologist</h3>
+                    <p class="career-description">Manage patient vitals during surgery. Balance anesthesia, ventilation, and respond to emergencies.</p>
+                    <div class="career-status">
+                        <span class="status-badge incomplete">Not Started</span>
+                    </div>
+                    <div class="career-card-buttons">
+                        <button class="btn-info" data-career="anesthesiologist">ℹ Info</button>
+                        <button class="btn-primary" data-career="anesthesiologist">Play →</button>
+                    </div>
+                </div>
+
+                <!-- Civil Engineer Card -->
+                <div class="career-card" data-career="civil-engineer">
+                    <div class="career-icon civil-engineer-icon"></div>
+                    <h3>Civil Engineer</h3>
+                    <p class="career-description">Design and test a bridge structure. Balance budget constraints with structural integrity.</p>
+                    <div class="career-status">
+                        <span class="status-badge incomplete">Not Started</span>
+                    </div>
+                    <div class="career-card-buttons">
+                        <button class="btn-info" data-career="civil-engineer">ℹ Info</button>
+                        <button class="btn-primary" data-career="civil-engineer">Play →</button>
+                    </div>
+                </div>
+
+                <!-- Electrical Engineer Card -->
+                <div class="career-card" data-career="electrical-engineer">
+                    <div class="career-icon electrical-engineer-icon"></div>
+                    <h3>Electrical Engineer</h3>
+                    <p class="career-description">Diagnose and repair a broken circuit. Use logic and systematic testing to find faults.</p>
+                    <div class="career-status">
+                        <span class="status-badge incomplete">Not Started</span>
+                    </div>
+                    <div class="career-card-buttons">
+                        <button class="btn-info" data-career="electrical-engineer">ℹ Info</button>
+                        <button class="btn-primary" data-career="electrical-engineer">Play →</button>
+                    </div>
+                </div>
+
+                <!-- Financial Analyst Card -->
+                <div class="career-card" data-career="financial-analyst">
+                    <div class="career-icon financial-analyst-icon"></div>
+                    <h3>Financial Analyst</h3>
+                    <p class="career-description">Manage investment portfolio over 12 months. Balance risk and reward in volatile markets.</p>
+                    <div class="career-status">
+                        <span class="status-badge incomplete">Not Started</span>
+                    </div>
+                    <div class="career-card-buttons">
+                        <button class="btn-info" data-career="financial-analyst">ℹ Info</button>
+                        <button class="btn-primary" data-career="financial-analyst">Play →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hub-footer">
+                <div class="progress-summary">
+                    <p>Careers Completed: <span id="careers-completed-count">0</span> / 4</p>
+                    <p>Overall Score: <span id="overall-score">0</span></p>
+                </div>
+                <button class="btn-reset" id="btn-reset-progress">RESET PROGRESS</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Anesthesiologist Career Screen -->
+    <div id="screen-anesthesiologist" class="screen career-screen">
+        <div class="career-header">
+            <h2>ANESTHESIOLOGIST</h2>
+            <div class="career-info">
+                <span id="anesthesia-timer">TIME: <span id="anesthesia-time-remaining">60</span>s</span>
+                <span class="objective-text">Keep vitals in the green zones</span>
+            </div>
+            <div class="career-controls-header">
+                <button class="btn-help" data-career="anesthesiologist">?</button>
+                <button class="btn-exit" data-career="anesthesiologist">X</button>
+            </div>
+        </div>
+        
+        <div class="career-content anesthesia-layout">
+            <!-- Left Panel: Vitals Monitor -->
+            <div class="vitals-panel">
+                <h3>VITAL SIGNS MONITOR</h3>
+                
+                <!-- Heart Rate -->
+                <div class="vital-row">
+                    <div class="vital-info-box">
+                        <div class="vital-info-text"><small>↑ Lower anesthesia<br/>↓ Increase anesthesia</small></div>
+                    </div>
+                    <div class="vital-display">
+                        <label>Heart Rate</label>
+                    <div class="vital-bar-container">
+                        <div class="vital-safe-zone" style="left: 60%; width: 40%;"></div>
+                        <div class="vital-bar heart-rate" style="width: 70%;"></div>
+                    </div>
+                    <span class="vital-value"><span id="hr-value">85</span> bpm</span>
+                    </div>
+                </div>
+
+                <!-- Blood Pressure -->
+                <div class="vital-row">
+                    <div class="vital-info-box">
+                        <div class="vital-info-text"><small>↑ Lower anesthesia<br/>↓ Too much ventilation</small></div>
+                    </div>
+                    <div class="vital-display">
+                        <label>Blood Pressure</label>
+                    <div class="vital-bar-container">
+                        <div class="vital-safe-zone" style="left: 50%; width: 30%;"></div>
+                        <div class="vital-bar blood-pressure" style="width: 65%;"></div>
+                    </div>
+                    <span class="vital-value"><span id="bp-value">190/114</span> mmHg</span>
+                    </div>
+                </div>
+
+                <!-- Oxygen Saturation -->
+                <div class="vital-row">
+                    <div class="vital-info-box">
+                        <div class="vital-info-text"><small>↑ Increase ventilation<br/>↓ Lower ventilation</small></div>
+                    </div>
+                    <div class="vital-display">
+                        <label>Oxygen Saturation</label>
+                    <div class="vital-bar-container">
+                        <div class="vital-safe-zone" style="left: 95%; width: 5%;"></div>
+                        <div class="vital-bar oxygen" style="width: 98%;"></div>
+                    </div>
+                    <span class="vital-value"><span id="o2-value">98</span>%</span>
+                    </div>
+                </div>
+
+                <!-- Carbon Dioxide -->
+                <div class="vital-row">
+                    <div class="vital-info-box">
+                        <div class="vital-info-text"><small>↑ Lower ventilation<br/>↓ Increase ventilation</small></div>
+                    </div>
+                    <div class="vital-display">
+                        <label>Carbon Dioxide</label>
+                    <div class="vital-bar-container">
+                        <div class="vital-safe-zone" style="left: 35%; width: 10%;"></div>
+                        <div class="vital-bar co2" style="width: 55%;"></div>
+                    </div>
+                    <span class="vital-value"><span id="co2-value">38</span> mmHg</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Status & Events -->
+            <div class="status-panel">
+                <div class="patient-status">
+                    <h3>PATIENT STATUS</h3>
+                    <div class="status-indicator" id="patient-status-indicator">
+                        <span class="status-text">STABLE</span>
+                    </div>
+                    <p class="status-description" id="status-description">All systems nominal</p>
+                </div>
+                
+                <div class="event-log">
+                    <h4>Recent Events</h4>
+                    <ul id="event-list">
+                        <li>Procedure started</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Panel (Bottom) -->
+        <div class="controls-panel">
+            <h3>CONTROLS</h3>
+            <div class="control-group">
+                <label>Anesthesia Depth</label>
+                <div class="slider-control">
+                    <button class="slider-btn" data-control="anesthesia" data-direction="decrease">◄</button>
+                    <input type="range" id="anesthesia-slider" min="0" max="100" value="55" step="1">
+                    <button class="slider-btn" data-control="anesthesia" data-direction="increase">►</button>
+                    <span class="slider-value"><span id="anesthesia-value">55</span>%</span>
+                </div>
+                <div class="slider-labels">
+                    <span>Decrease</span>
+                    <span>Increase</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Ventilation Rate</label>
+                <div class="slider-control">
+                    <button class="slider-btn" data-control="ventilation" data-direction="decrease">◄</button>
+                    <input type="range" id="ventilation-slider" min="0" max="100" value="50" step="1">
+                    <button class="slider-btn" data-control="ventilation" data-direction="increase">►</button>
+                    <span class="slider-value"><span id="ventilation-value">12</span> /min</span>
+                </div>
+                <div class="slider-labels">
+                    <span>Decrease</span>
+                    <span>Increase</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Civil Engineer Career Screen -->
+    <div id="screen-civil-engineer" class="screen career-screen">
+        <div class="career-header">
+            <h2>CIVIL ENGINEER</h2>
+            <div class="career-info">
+                <span id="bridge-budget">BUDGET: <span id="budget-remaining">2500</span> / 2500</span>
+            </div>
+            <div class="career-controls-header">
+                <button class="btn-help" data-career="civil-engineer">?</button>
+                <button class="btn-exit" data-career="civil-engineer">X</button>
+            </div>
+        </div>
+        
+        <div class="career-content bridge-layout">
+            <!-- Bridge Construction Canvas -->
+            <div class="bridge-canvas">
+                <h3>BRIDGE CONSTRUCTION ZONE</h3>
+                <div id="bridge-grid" class="construction-grid">
+                    <!-- Grid will be generated by JavaScript -->
+                </div>
+                <div class="water-indicator">≈≈≈≈≈ WATER ≈≈≈≈≈</div>
+            </div>
+
+            <!-- Material Palette -->
+            <div class="material-palette">
+                <h3>MATERIALS</h3>
+
+                <div class="material-list">
+                    <button class="material-btn active" data-material="road">
+                        <div class="material-thumb road-thumb" aria-hidden="true"></div>
+                        <div class="material-meta">
+                            <span class="material-name">Road</span>
+                            <span class="material-cost">60</span>
+                        </div>
+                    </button>
+                    <button class="material-btn" data-material="beam">
+                        <div class="material-thumb beam-thumb" aria-hidden="true"></div>
+                        <div class="material-meta">
+                            <span class="material-name">Beam</span>
+                            <span class="material-cost">100</span>
+                        </div>
+                    </button>
+                    <button class="material-btn" data-material="truss">
+                        <div class="material-thumb truss-thumb" aria-hidden="true"></div>
+                        <div class="material-meta">
+                            <span class="material-name">Truss</span>
+                            <span class="material-cost">150</span>
+                        </div>
+                    </button>
+                    <button class="material-btn" data-material="steel-base">
+                        <div class="material-thumb steel-base-thumb" aria-hidden="true"></div>
+                        <div class="material-meta">
+                            <span class="material-name">Steel Base</span>
+                            <span class="material-cost">200</span>
+                        </div>
+                    </button>
+                </div>
+                
+                <!-- Place/Remove Toggle -->
+                <div class="mode-toggle">
+                    <label>Mode:</label>
+                    <div class="toggle-slider">
+                        <input type="checkbox" id="place-remove-toggle" class="toggle-checkbox">
+                        <label for="place-remove-toggle" class="toggle-label">
+                            <span class="toggle-place">PLACE</span>
+                            <span class="toggle-remove">REMOVE</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Constraints Panel -->
+            <div class="constraints-panel">
+                <h3>CONSTRAINTS</h3>
+                <ul class="constraint-list">
+                    <li class="constraint-item ok">
+                        <span class="constraint-icon">✓</span>
+                        <span>Budget: <span id="budget-check">OK</span></span>
+                    </li>
+                    <li class="constraint-item ok">
+                        <span class="constraint-icon">✓</span>
+                        <span>Span: <span id="span-check">Connected</span></span>
+                    </li>
+                </ul>
+                
+                <div class="action-buttons">
+                    <button class="btn-primary" id="btn-test-load">TEST LOAD</button>
+                    <button class="btn-primary" id="btn-test-bridge">TEST BRIDGE</button>
+                    <button class="btn-secondary" id="btn-clear-bridge">CLEAR ALL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Electrical Engineer Career Screen -->
+    <div id="screen-electrical-engineer" class="screen career-screen">
+        <div class="career-header">
+            <h2>ELECTRICAL ENGINEER</h2>
+            <div class="career-info">
+                <span id="circuit-tests">TESTS: <span id="tests-remaining">6</span></span>
+                <span id="circuit-hints">HINTS: <span id="hints-remaining">2</span></span>
+                <span id="circuit-selected">SELECTED: <span id="selected-component-name">None</span></span>
+            </div>
+            <div class="career-controls-header">
+                <button class="btn-help" data-career="electrical-engineer">?</button>
+                <button class="btn-exit" data-career="electrical-engineer">X</button>
+            </div>
+        </div>
+        
+        <div class="career-content circuit-layout">
+            <!-- Circuit Board -->
+            <div class="circuit-panel">
+                <h3>CIRCUIT BOARD</h3>
+                <div id="circuit-board" class="circuit-grid">
+                    <!-- Circuit will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Test Controls -->
+            <div class="test-controls">
+                <h3>TEST MODE</h3>
+                <div class="test-mode-buttons">
+                    <button class="test-mode-btn active" data-mode="voltage">
+                        <span class="mode-icon">⚡</span>
+                        <span class="mode-name">Voltage</span>
+                    </button>
+                    <button class="test-mode-btn" data-mode="continuity">
+                        <span class="mode-icon">→</span>
+                        <span class="mode-name">Continuity</span>
+                    </button>
+                    <button class="test-mode-btn" data-mode="resistance">
+                        <span class="mode-icon">Ω</span>
+                        <span class="mode-name">Resistance</span>
+                    </button>
+                    <button class="test-mode-btn" data-mode="visual">
+                        <span class="mode-icon">👁</span>
+                        <span class="mode-name">Visual</span>
+                    </button>
+                </div>
+                <button class="btn-primary btn-large" id="btn-test-circuit">RUN TEST</button>
+                <button class="btn-secondary btn-large" id="btn-use-hint">USE HINT</button>
+                <button class="btn-success btn-large" id="btn-repair-component">REPAIR COMPONENT</button>
+            </div>
+
+            <!-- Test Log -->
+            <div class="test-log-panel">
+                <h3>TEST LOG</h3>
+                <div id="test-log">
+                    <div style="padding: 8px; color: #999; font-style: italic;">Ready to test...</div>
+                </div>
+            </div>
+
+            <!-- Diagnostic Advisor -->
+            <div class="diagnostic-advisor">
+                <h3>📊 DIAGNOSTIC ADVISOR</h3>
+                
+                <div class="advisor-section">
+                    <h4>✓ CONFIRMED WORKING</h4>
+                    <div id="working-components" class="component-list">
+                        <div style="color: #999; font-size: 9px;">Test components to confirm working status</div>
+                    </div>
+                </div>
+
+                <div class="advisor-section">
+                    <h4>⚠️ HIGH SUSPICION</h4>
+                    <div id="faulty-components" class="component-list">
+                        <div style="color: #999; font-size: 9px;">Components with high suspicion readings</div>
+                    </div>
+                </div>
+
+                <div class="advisor-section">
+                    <h4>🎯 SUGGEST NEXT TEST</h4>
+                    <div id="test-suggestion" style="color: #FFE66D; font-size: 9px; padding: 8px; background: rgba(255, 230, 109, 0.1); border-radius: 4px;">
+                        Test any component to start diagnosis
+                    </div>
+                </div>
+
+                <div class="advisor-section">
+                    <h4>📈 PROGRESS</h4>
+                    <div style="font-size: 9px; color: #99EE99;">
+                        Tested: <span id="tested-count">0</span> / 12 components<br/>
+                        Faults Found: <span id="faults-found">0</span> / <span id="total-faults">1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Financial Analyst Career Screen -->
+    <div id="screen-financial-analyst" class="screen career-screen">
+        <div class="career-header">
+            <h2>FINANCIAL ANALYST</h2>
+            <div class="career-info">
+                <span id="portfolio-turn">MONTH: <span id="current-month">0</span> / 12</span>
+                <span id="portfolio-status">Portfolio: $<span id="portfolio-value">10000</span></span>
+            </div>
+            <div class="career-controls-header">
+                <button class="btn-help" data-career="financial-analyst">?</button>
+                <button class="btn-exit" data-career="financial-analyst">X</button>
+            </div>
+        </div>
+        
+        <div class="career-content portfolio-layout">
+            <!-- Portfolio Performance Chart -->
+            <div class="chart-panel">
+                <h3>PORTFOLIO PERFORMANCE (vs Benchmark)</h3>
+                <div id="portfolio-chart" style="height: 250px; background: var(--color-bg-dark); border-radius: 8px; margin: 10px 0;"></div>
+            </div>
+
+            <!-- Portfolio Stats / Allocation / Volatility in a horizontal row -->
+            <div class="portfolio-info" style="display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between; align-items:stretch;">
+                <div class="portfolio-stats" style="flex:1; min-width:220px; background: var(--color-bg-dark); padding: 12px; border-radius: 8px; border: 1px solid var(--color-border);">
+                    <h3>CURRENT STATUS</h3>
+                    <p><strong>Portfolio Value:</strong> $<span id="portfolio-value">10000</span></p>
+                    <p><strong>Benchmark Value:</strong> $<span id="benchmark-value">10000</span></p>
+                    <p><strong>Outperformance:</strong> <span id="benchmark-diff" style="color: var(--color-neutral);">+$0</span></p>
+                </div>
+
+                <div class="allocation-display" style="flex:1; min-width:220px; background: var(--color-bg-dark); padding: 12px; border-radius: 8px; border: 1px solid var(--color-border);">
+                    <h3>CURRENT ALLOCATION</h3>
+                    <ul class="allocation-list">
+                        <li><span style="color: #4a90e2;">■</span> Low Risk: <span id="low-allocation">30</span>%</li>
+                        <li><span style="color: #f5a623;">■</span> Medium Risk: <span id="med-allocation">50</span>%</li>
+                        <li><span style="color: #e85d75;">■</span> High Risk: <span id="high-allocation">20</span>%</li>
+                    </ul>
+                    <p><strong>Total:</strong> <span id="allocation-total">100</span>%</p>
+                </div>
+
+                <div class="volatility-display" style="flex:1; min-width:220px; background: var(--color-bg-dark); padding: 12px; border-radius: 8px; border: 1px solid var(--color-border);">
+                    <h3>MARKET VOLATILITY</h3>
+                    <p id="volatility-forecast">Normal • Typical swings • x1.0 volatility</p>
+                </div>
+            </div>
+
+            <!-- Allocation Controls -->
+            <div class="allocation-controls">
+                <h3>ADJUST ALLOCATION (must total 100%)</h3>
+                
+                <div class="allocation-slider-group">
+                    <label><strong>LOW RISK:</strong> <span id="low-risk-display">30</span>%</label>
+                    <p style="font-size: 12px; color: #999;">Stable bonds, savings (4% annual, no volatility)</p>
+                    <div class="slider-control">
+                        <button class="slider-btn" data-risk="low" data-direction="decrease">◄</button>
+                        <input type="range" id="low-risk-slider" min="0" max="100" value="30" step="2">
+                        <button class="slider-btn" data-risk="low" data-direction="increase">►</button>
+                    </div>
+                </div>
+
+                <div class="allocation-slider-group">
+                    <label><strong>MEDIUM RISK:</strong> <span id="med-risk-display">50</span>%</label>
+                    <p style="font-size: 12px; color: #999;">Index funds (6% base, -4% to +2% swings)</p>
+                    <div class="slider-control">
+                        <button class="slider-btn" data-risk="med" data-direction="decrease">◄</button>
+                        <input type="range" id="med-risk-slider" min="0" max="100" value="50" step="2">
+                        <button class="slider-btn" data-risk="med" data-direction="increase">►</button>
+                    </div>
+                </div>
+
+                <div class="allocation-slider-group">
+                    <label><strong>HIGH RISK:</strong> <span id="high-risk-display">20</span>%</label>
+                    <p style="font-size: 12px; color: #999;">Growth stocks (8% base, -8% to +4% swings)</p>
+                    <div class="slider-control">
+                        <button class="slider-btn" data-risk="high" data-direction="decrease">◄</button>
+                        <input type="range" id="high-risk-slider" min="0" max="100" value="20" step="2">
+                        <button class="slider-btn" data-risk="high" data-direction="increase">►</button>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary btn-large" id="btn-advance-turn">ADVANCE TURN (Next Month)</button>
+                </div>
+
+                <div class="last-month-returns" style="background: var(--color-bg-dark); padding: 12px; border-radius: 8px; border: 1px solid var(--color-border); margin-top: 16px;">
+                    <h3>LAST MONTH'S RETURNS</h3>
+                    <p><span style="color: #4a90e2;">■</span> Low Risk: <span id="last-month-low">0</span>%</p>
+                    <p><span style="color: #f5a623;">■</span> Medium Risk: <span id="last-month-med">0</span>%</p>
+                    <p><span style="color: #e85d75;">■</span> High Risk: <span id="last-month-high">0</span>%</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="screen-results" class="screen">
+        <div class="screen-content">
+            <div class="results-header">
+                <h1>Career Completed!</h1>
+                <h2 id="results-career-title">Anesthesiologist</h2>
+            </div>
+
+            <div class="results-content">
+                <div class="outcome-display">
+                    <div class="outcome-badge" id="outcome-badge">
+                        <span class="badge-icon">⭐</span>
+                    </div>
+                    <h3 id="outcome-title">Excellent Performance</h3>
+                    <p id="outcome-description">Patient woke up smoothly. Surgery was textbook perfect.</p>
+                </div>
+
+                <div class="skills-earned">
+                    <h3>Skills Learned</h3>
+                    <ul id="skills-list">
+                        <li>System Thinking</li>
+                        <li>Attention to Detail</li>
+                        <li>Stress Management</li>
+                    </ul>
+                </div>
+
+                <div class="score-display">
+                    <p class="score-label">Career Score:</p>
+                    <p class="score-value"><span id="career-score">850</span> pts</p>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button class="btn-secondary" id="btn-replay-career">Replay Career</button>
+                <button class="btn-primary" id="btn-back-to-hub">Back to Career Hub</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="help-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="help-modal-title">Career Help</h2>
+                <button class="modal-close" id="close-help-modal">✕</button>
+            </div>
+            <div class="modal-body" id="help-modal-body">
+                <!-- Dynamic help content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Career Details Modal -->
+    <div id="career-info-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="career-info-title">Career Details</h2>
+                <button class="modal-close" id="close-career-info-modal">✕</button>
+            </div>
+            <div class="modal-body" id="career-info-body">
+                <!-- Dynamic career content -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="start-career-from-modal">START CAREER →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/GameState.js"></script>
+    <script src="js/AudioManager.js"></script>
+    <script src="js/StateManager.js"></script>
+    <script src="js/careers/Anesthesiologist.js"></script>
+    <script src="js/careers/CivilEngineer.js"></script>
+    <script src="js/careers/ElectricalEngineer.js"></script>
+    <script src="js/careers/FinancialAnalyst.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
